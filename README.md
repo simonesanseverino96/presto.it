@@ -1,58 +1,229 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Presto.it 🛍️
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Il portale numero uno per vendere e comprare articoli di ogni tipo.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=flat&logo=php&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-3-4E56A6?style=flat&logo=livewire&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat&logo=mysql&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Descrizione
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Presto.it** è una piattaforma e-commerce internazionale per il mercato second-hand, sviluppata come progetto finale del corso Hackademy Full Stack Web Developer di Aulab (2026).
 
-## Learning Laravel
+Permette agli utenti di pubblicare e acquistare annunci di articoli usati, con un sistema di moderazione basato su revisori umani supportati dall'intelligenza artificiale di **Google Cloud Vision API**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Funzionalità principali
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- 🔐 **Autenticazione** — Registrazione, login e gestione profilo utente
+- 📦 **Pubblicazione annunci** — Caricamento foto, titolo, prezzo e categoria
+- 🤖 **Moderazione AI** — Google Vision oscura volti, rileva contenuti espliciti e genera etichette automatiche
+- 👥 **Sistema revisori** — Ruolo dedicato con pannello di approvazione/rifiuto degli annunci
+- 🛒 **Carrello e checkout** — Integrazione con Stripe in modalità test
+- 📧 **Email transazionali** — Conferme ordine e notifiche via Mailtrap
+- 🌍 **Piattaforma internazionale** — Supporto per il mercato second-hand globale
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🛠️ Stack tecnologico
+
+| Area | Tecnologie |
+|---|---|
+| **Backend** | PHP 8.4, Laravel 13, MySQL |
+| **Frontend** | Blade, Livewire 3, Bootstrap 5.3, Vite |
+| **Pagamenti** | Stripe Checkout (test mode) |
+| **AI & Vision** | Google Cloud Vision API (Face Detection, Label Detection, Safe Search) |
+| **Email** | Mailtrap, Laravel Mailable |
+| **Storage** | Laravel Storage, Spatie Image, GD Library |
+| **Versionamento** | Git, GitHub, metodologia Agile |
+
+---
+
+## 🚀 Installazione locale
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clona il repository
+git clone https://github.com/simonesanseverino96/presto.it.git
+cd presto.it
 
-php artisan boost:install
+# 2. Installa le dipendenze PHP
+composer install
+
+# 3. Installa le dipendenze JS
+npm install
+
+# 4. Copia il file di configurazione
+cp .env.example .env
+
+# 5. Genera la chiave applicativa
+php artisan key:generate
+
+# 6. Configura il database nel file .env
+# DB_DATABASE=presto
+# DB_USERNAME=root
+# DB_PASSWORD=
+
+# 7. Esegui le migrazioni e i seed
+php artisan migrate --seed
+
+# 8. Compila gli asset
+npm run dev
+
+# 9. Avvia il server
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+> ⚠️ Per le funzionalità di pagamento e AI è necessario configurare le chiavi API di **Stripe** e **Google Cloud Vision** nel file `.env`.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🔑 Variabili d'ambiente principali
 
-## Code of Conduct
+```env
+STRIPE_KEY=your_stripe_public_key
+STRIPE_SECRET=your_stripe_secret_key
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+GOOGLE_CLOUD_VISION_KEY=your_google_vision_key
 
-## Security Vulnerabilities
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 👤 Autore
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Simone Sanseverino**
+Full Stack Web Developer
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-simone--sanseverino-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/simone-sanseverino)
+[![GitHub](https://img.shields.io/badge/GitHub-simonesanseverino96-181717?style=flat&logo=github)](https://github.com/simonesanseverino96)
+[![Portfolio](https://img.shields.io/badge/Portfolio-simonesanseverino96.github.io-B5622E?style=flat)](https://simonesanseverino96.github.io)
+
+---
+
+## 📄 Licenza
+
+Questo progetto è stato sviluppato a scopo didattico nell'ambito del corso Hackademy di [Aulab](https://aulab.it).
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
+
+# Presto.it 🛍️
+
+> The number one portal to buy and sell items of all kinds.
+
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=flat&logo=php&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-3-4E56A6?style=flat&logo=livewire&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat&logo=mysql&logoColor=white)
+
+---
+
+## 📌 About
+
+**Presto.it** is an international e-commerce platform for the second-hand market, developed as the final project of the Hackademy Full Stack Web Developer course at Aulab (2026).
+
+It allows users to publish and purchase listings for used items, with a moderation system based on human reviewers supported by **Google Cloud Vision API** artificial intelligence.
+
+---
+
+## ✨ Key Features
+
+- 🔐 **Authentication** — User registration, login and profile management
+- 📦 **Listing publication** — Upload photos, title, price and category
+- 🤖 **AI Moderation** — Google Vision blurs faces, detects explicit content and auto-generates labels
+- 👥 **Reviewer system** — Dedicated role with approval/rejection panel for listings
+- 🛒 **Cart and checkout** — Stripe integration in test mode
+- 📧 **Transactional emails** — Order confirmations and notifications via Mailtrap
+- 🌍 **International platform** — Support for the global second-hand market
+
+---
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|---|---|
+| **Backend** | PHP 8.4, Laravel 13, MySQL |
+| **Frontend** | Blade, Livewire 3, Bootstrap 5.3, Vite |
+| **Payments** | Stripe Checkout (test mode) |
+| **AI & Vision** | Google Cloud Vision API (Face Detection, Label Detection, Safe Search) |
+| **Email** | Mailtrap, Laravel Mailable |
+| **Storage** | Laravel Storage, Spatie Image, GD Library |
+| **Version Control** | Git, GitHub, Agile methodology |
+
+---
+
+## 🚀 Local Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/simonesanseverino96/presto.it.git
+cd presto.it
+
+# 2. Install PHP dependencies
+composer install
+
+# 3. Install JS dependencies
+npm install
+
+# 4. Copy the environment file
+cp .env.example .env
+
+# 5. Generate the application key
+php artisan key:generate
+
+# 6. Configure the database in .env
+# DB_DATABASE=presto
+# DB_USERNAME=root
+# DB_PASSWORD=
+
+# 7. Run migrations and seeders
+php artisan migrate --seed
+
+# 8. Compile assets
+npm run dev
+
+# 9. Start the development server
+php artisan serve
+```
+
+> ⚠️ To use payment and AI features, you need to configure your **Stripe** and **Google Cloud Vision** API keys in the `.env` file.
+
+---
+
+## 🔑 Main Environment Variables
+
+```env
+STRIPE_KEY=your_stripe_public_key
+STRIPE_SECRET=your_stripe_secret_key
+
+GOOGLE_CLOUD_VISION_KEY=your_google_vision_key
+
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+```
+
+---
+
+## 👤 Author
+
+**Simone Sanseverino**
+Full Stack Web Developer
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-simone--sanseverino-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/simone-sanseverino)
+[![GitHub](https://img.shields.io/badge/GitHub-simonesanseverino96-181717?style=flat&logo=github)](https://github.com/simonesanseverino96)
+[![Portfolio](https://img.shields.io/badge/Portfolio-simonesanseverino96.github.io-B5622E?style=flat)](https://simonesanseverino96.github.io)
+
+---
+
+## 📄 License
+
+This project was developed for educational purposes as part of the Hackademy course by [Aulab](https://aulab.it).
